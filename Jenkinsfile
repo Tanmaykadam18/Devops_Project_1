@@ -11,7 +11,7 @@ pipeline {
 
         stage('SonarQube Analysis') {
             steps {
-                withSonarQubeEnv(credentialsId: 'my-project-token1') {
+                withSonarQubeEnv(installationName: 'MySonarqube',credentialsId: 'my-project-token1') {
                     withCredentials([string(credentialsId: 'my-project-token1', variable: 'SonarQubetoken')]) {
                         script {
                             def scannerHome = tool 'sonar-scanner'
